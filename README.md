@@ -62,6 +62,8 @@ The remote tools are `search_historical_cities`, `calculate_ephemeris_and_system
 
 Grok Build, Cursor and Claude application installation/authentication have **not** been verified. SDK success does not justify a marketplace's “tested locally and in-app” declaration. Marketplace acceptance and account eligibility remain separate from these checks.
 
+The [Official MCP Registry entry](https://registry.modelcontextprotocol.io/v0/servers/com.ephemapi%2Fephemapi/versions/latest) was updated to **1.0.1** at **09:26:54 UTC on 2026-12-31** and read back as **active / latest**. This updates listing metadata, not the remote server code. GitHub MCP curation, Gemini Gallery discovery and Grok/Cursor marketplace acceptance are separate outcomes and are not claimed here.
+
 ## Gemini extension gallery
 
 The official [release guide](https://geminicli.com/docs/extensions/releasing/) says a gallery candidate must have:
