@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ephemapi": {
+      "type": "http",
+      "url": "https://api.ephemapi.com/mcp"
+    }
+  }
+}

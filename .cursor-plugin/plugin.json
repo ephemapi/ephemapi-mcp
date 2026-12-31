@@ -1,0 +1,19 @@
+{
+  "name": "ephemapi-mcp",
+  "version": "1.0.1",
+  "description": "EphemAPI remote tools for ephemeris calculations, Vedic and BaZi charts, relationship comparisons, SVG charts and requested PDF reports.",
+  "author": {
+    "name": "EphemAPI",
+    "email": "support@ephemapi.com"
+  },
+  "homepage": "https://ephemapi.com/",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "astrology",
+    "ephemeris",
+    "vedic",
+    "bazi"
+  ],
+  "logo": "assets/logo.svg"
+}
