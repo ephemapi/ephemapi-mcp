@@ -8,7 +8,7 @@ The repository contains no calculation engine, backend source, bundled server, i
 
 | Client | Files it reads | Remote transport |
 | --- | --- | --- |
-| Gemini CLI | `gemini-extension.json`, `GEMINI.md`, `skills/` | Streamable HTTP through `httpUrl` |
+| Gemini CLI | `gemini-extension.json`, `GEMINI.md`, `skills/` | Streamable HTTP through `url` with `type: http`, recommended by Gemini CLI 0.74.1 |
 | Claude Code | `.claude-plugin/plugin.json`, `.mcp.json`, `skills/` | `type: http` plus `url` |
 | Grok Build / Cursor Agents Window | `.cursor-plugin/plugin.json`, `mcp.json`, `skills/` | Remote `url`, using the client's transport detection |
 
@@ -44,19 +44,23 @@ Before saying a client works, verify an actual import, OAuth login, tool discove
 
 ## Validation status
 
-Checked on **2026-12-31 UTC**. This is client-package version **1.0.1**; the remote server currently reports version **1.0.0**.
+Checked on **2026-12-31 UTC**. This is client-package version **1.0.1**; the remote server reports version **1.0.0**.
 
-- Static JSON, file layout, endpoint consistency, local path and credential checks were performed on the 11-file package.
-- The official **MCP TypeScript SDK 1.32.3** connected using Streamable HTTP, completed initialization and retrieved the full tool list: one page, **5 tools**, at **09:06:04 UTC**. The server permits anonymous initialization and discovery; these successes do not establish authentication.
-- An earlier attempt to call `search_historical_cities` with an existing test credential was rejected with **HTTP 401 / INVALID_API_KEY**. No successful tool invocation or browser OAuth authorization is claimed yet. No calculation or PDF job was created.
-- Repeated non-browser probes identified HTTP 403 / Cloudflare 1010 for the default Python urllib user agent. A narrowly scoped Browser Integrity Check exception has been applied to the API host's MCP, OAuth, API and discovery paths; post-change multi-client checks are in progress. The separate authorization-server host is outside that rule.
-- Gemini CLI, Grok Build and Cursor application installation/authentication have **not** been verified. SDK protocol evidence does not replace in-app plugin tests or justify a marketplace's in-app “Tested” declaration.
+| Check | Observed result |
+| --- | --- |
+| Public package | Exactly 11 client files; JSON, layout, endpoint, local-path and credential checks passed. No backend implementation, executable hook or credential is included. |
+| Gemini CLI validation | Official `@google/gemini-cli` **0.74.1**, `extensions validate .`: **exit 0, no warnings**. The manifest uses the current `type: http` and `url` configuration. This is validation, not a Gemini installation or in-app tool test. |
+| Real MCP client | Official `@modelcontextprotocol/sdk` **1.32.3**, Streamable HTTP, **09:11:02–09:12:42 UTC**. OAuth metadata 200; public dynamic registration 201; browser approval with PKCE S256; token exchange 200; scope `ephem:read`; initialization and full one-page **5-tool** list passed. |
+| Actual tool call | One successful `search_historical_cities` call with `{"q":"London","country_code":"GB","limit":1}` returned HTTP **200**, `isError=false`, city **London**, IANA zone **Europe/London**, coordinates **51.5085, -0.1257**. The live schema marks this lookup as zero quota cost. No calculation or PDF job was created. |
+| Non-browser access | After a narrowly scoped Cloudflare Browser Integrity Check exception, three rounds across seven UA strings (six client families, with node-fetch and undici separately) returned **200 JSON** on both API discovery endpoints and **405 / Allow: POST** on GET `/mcp`. All seven anonymous initializations returned 200; all seven unauthenticated protected calls returned **401** with `WWW-Authenticate` pointing to resource metadata. **Zero API-host 403s** in these checks. |
 
-The remote tools are `search_historical_cities`, `calculate_ephemeris_and_systems`, `calculate_dual_synastry`, `render_vector_chart_svg` and `create_white_label_pdf`. The live PDF schema advertises **en, es, pt, de, fr, zh-Hans, zh-Hant**; the calculation and SVG language parameters still advertise five languages. Seven-language output generation has not been tested in this check.
+The default Python urllib UA still receives Cloudflare 1010 / HTTP 403 on the separate `ephemapi.com` authorization discovery host. The applied exception covers only `api.ephemapi.com` and the specified MCP/API/OAuth/discovery paths. The successful SDK OAuth test used its normal Node HTTP transport; this does not establish that all OAuth clients or networks work. Earlier invalid-credential and network failures remain distinct from the later successful OAuth session.
 
-OAuth discovery advertises authorization-code and refresh-token grants, PKCE S256, dynamic client registration and client ID metadata documents. These declarations are not evidence that both authorization paths have been tested end to end.
+OAuth discovery advertises authorization-code and refresh-token grants, PKCE S256, dynamic client registration (DCR) and client ID metadata documents (CIMD). **DCR plus PKCE was tested; CIMD and refresh-token paths were not tested.** Tokens and PKCE secrets were held only in memory; the test client and loopback callback listener were closed afterward.
 
-Marketplace acceptance and account eligibility remain separate from package validation.
+The remote tools are `search_historical_cities`, `calculate_ephemeris_and_systems`, `calculate_dual_synastry`, `render_vector_chart_svg` and `create_white_label_pdf`. The live PDF schema advertises **en, es, pt, de, fr, zh-Hans, zh-Hant**; calculation and SVG language parameters still advertise five languages. Seven-language PDF generation was not tested in this check.
+
+Grok Build, Cursor and Claude application installation/authentication have **not** been verified. SDK success does not justify a marketplace's “tested locally and in-app” declaration. Marketplace acceptance and account eligibility remain separate from these checks.
 
 ## Gemini extension gallery
 

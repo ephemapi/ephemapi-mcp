@@ -4,7 +4,8 @@
   "description": "EphemAPI remote tools for ephemeris calculations, Vedic and BaZi charts, relationship comparisons, SVG charts and requested PDF reports.",
   "mcpServers": {
     "ephemapi": {
-      "httpUrl": "https://api.ephemapi.com/mcp"
+      "type": "http",
+      "url": "https://api.ephemapi.com/mcp"
     }
   },
   "contextFileName": "GEMINI.md"
