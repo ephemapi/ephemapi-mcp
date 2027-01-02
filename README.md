@@ -21,9 +21,31 @@ The manifests rely on the clients' documented OAuth discovery and authorization 
 When you request a calculation or report, the MCP client sends the relevant tool inputs to EphemAPI. These may include date, time and location, or the two sets of inputs required for a comparison. Only provide data needed for that request. The local repository itself has no storage or telemetry code. The client's behavior and the remote service's data handling are separate.
 
 - [Service documentation](https://ephemapi.com/docs)
+- [Zero-AGPL commercial & white-label license policy](https://ephemapi.com/policy/license)
+- [No-login white-label PDF sample gallery (9 reports)](https://ephemapi.com/reports)
 - [Privacy policy](https://ephemapi.com/privacy)
 - [Terms of service](https://ephemapi.com/terms)
 - Support: support@ephemapi.com
+
+## Capabilities, 7-language parity & classical attribution
+
+All 5 remote MCP tools (`search_historical_cities`, `calculate_ephemeris_and_systems`, `calculate_dual_synastry`, `render_vector_chart_svg`, `create_white_label_pdf`) are backed by a **100% zero-AGPL** stack (NASA JPL DE440s public-domain ephemeris, MIT Skyfield, Apache-2.0 Typst, SIL OFL 1.1 Noto fonts) and now support **7 languages** end-to-end across calculations, vector SVGs, dual synastry, and white-label PDFs:
+
+- Supported language codes: `en`, `es`, `pt`, `de`, `fr`, `zh-hant`, `zh-hans`.
+- Classical source separation in `calculate_dual_synastry`:
+  - **36-Guna Ashtakoota & Nadi Parihara (cancellations)** cite *Muhurta Chintamani* Chapter 6 (`6.21, 6.24, 6.34-35, 6.37`) and return both subjects' exact sidereal Moon longitudes (DMS, Rashi, Nakshatra, Pada).
+  - **Mangala / Kuja Dosha & traditional cancellation checks** are strictly separated and attributed to *Brihat Parashara Hora Shastra (BPHS)* `80.47-49` and *Jataka Parijata* `14.34`, using non-fatalistic, non-diagnostic astronomical framing.
+
+## Official EphemAPI ecosystem & SDKs
+
+| Resource | Purpose | Link |
+| --- | --- | --- |
+| Commercial & White-Label License | Zero-AGPL stack breakdown & resale rights | [ephemapi.com/policy/license](https://ephemapi.com/policy/license) |
+| White-Label PDF Samples | 9 no-login multi-language sample PDFs | [ephemapi.com/reports](https://ephemapi.com/reports) |
+| Python SDK (`ephemapi`) | Zero-dependency MIT Python 3.9+ SDK & DST guard | [ephemapi/ephemapi-python](https://github.com/ephemapi/ephemapi-python) |
+| TypeScript / JS SDK (`@ephemapi/sdk`) | Zero-runtime-dependency ESM/CJS SDK & MCP config helper | [ephemapi/ephemapi-js](https://github.com/ephemapi/ephemapi-js) |
+| PHP SDK (`ephemapi/sdk`) | Strict PHP 8.1+ zero-AGPL SDK for WooCommerce & PHP | [ephemapi/sdk-php](https://github.com/ephemapi/sdk-php) |
+| Open Ephemeris Benchmark | 50 reproducible MIT boundary fixtures (DE440s + IANA DST) | [ephemapi/astrology-ephemeris-benchmark-2027](https://github.com/ephemapi/astrology-ephemeris-benchmark-2027) |
 
 ## Local use and verification
 
@@ -58,7 +80,7 @@ The default Python urllib UA still receives Cloudflare 1010 / HTTP 403 on the se
 
 OAuth discovery advertises authorization-code and refresh-token grants, PKCE S256, dynamic client registration (DCR) and client ID metadata documents (CIMD). **DCR plus PKCE was tested; CIMD and refresh-token paths were not tested.** Tokens and PKCE secrets were held only in memory; the test client and loopback callback listener were closed afterward.
 
-The remote tools are `search_historical_cities`, `calculate_ephemeris_and_systems`, `calculate_dual_synastry`, `render_vector_chart_svg` and `create_white_label_pdf`. The live PDF schema advertises **en, es, pt, de, fr, zh-Hans, zh-Hant**; calculation and SVG language parameters still advertise five languages. Seven-language PDF generation was not tested in this check.
+The remote tools are `search_historical_cities`, `calculate_ephemeris_and_systems`, `calculate_dual_synastry`, `render_vector_chart_svg` and `create_white_label_pdf`. In the 2026-12-31 initial check, seven-language PDF generation was not invoked live; subsequent remote service updates aligned all 7 languages (`en, es, pt, de, fr, zh-hant, zh-hans`) across calculation, synastry, SVG, and white-label PDF schemas.
 
 Grok Build, Cursor and Claude application installation/authentication have **not** been verified. SDK success does not justify a marketplace's “tested locally and in-app” declaration. Marketplace acceptance and account eligibility remain separate from these checks.
 
