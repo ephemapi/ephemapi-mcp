@@ -27,11 +27,22 @@ When you request a calculation or report, the MCP client sends the relevant tool
 - [Terms of service](https://ephemapi.com/terms)
 - Support: support@ephemapi.com
 
-## Capabilities, 7-language parity & classical attribution
+## Capabilities, observed languages & classical attribution
 
-All 5 remote MCP tools (`search_historical_cities`, `calculate_ephemeris_and_systems`, `calculate_dual_synastry`, `render_vector_chart_svg`, `create_white_label_pdf`) are backed by a **100% zero-AGPL** stack (NASA JPL DE440s public-domain ephemeris, MIT Skyfield, Apache-2.0 Typst, SIL OFL 1.1 Noto fonts) and now support **7 languages** end-to-end across calculations, vector SVGs, dual synastry, and white-label PDFs:
+The five remote tools provide city lookup, calculations, relationship comparisons, SVG charts and PDF reports. The live `tools/list` response checked on **2027-01-02 UTC** advertises the following language enums:
 
-- Supported language codes: `en`, `es`, `pt`, `de`, `fr`, `zh-hant`, `zh-hans`.
+| Tool | Advertised `lang` values |
+| --- | --- |
+| `search_historical_cities` | No `lang` parameter |
+| `calculate_ephemeris_and_systems` | `en`, `es`, `pt`, `de`, `fr`, `zh-hant`, `zh-hans` |
+| `calculate_dual_synastry` | `en`, `es`, `pt`, `de`, `fr`, `zh-hant`, `zh-hans` |
+| `render_vector_chart_svg` | `en`, `es`, `pt`, `de`, `fr` |
+| `create_white_label_pdf` | `en`, `es`, `pt`, `de`, `fr`, `zh-Hans`, `zh-Hant` |
+
+The canonical seven-language identifiers are `en`, `es`, `pt`, `de`, `fr`, `zh-hant`, `zh-hans`. The PDF schema currently spells its Chinese enum values `zh-Hans` and `zh-Hant`; pass the values in each tool's live schema. The SVG schema still advertises five languages, so this connector does not claim seven-language SVG support.
+
+[The retained remote schema snapshot](schemas/remote-tools-list.json) records the actual tool descriptions and input enums. It is documentation, not executable server code or proof of translated output. [server.json](server.json) contains Registry metadata for version 1.1.0; changing it does not deploy the remote service.
+
 - Classical source separation in `calculate_dual_synastry`:
   - **36-Guna Ashtakoota & Nadi Parihara (cancellations)** cite *Muhurta Chintamani* Chapter 6 (`6.21, 6.24, 6.34-35, 6.37`) and return both subjects' exact sidereal Moon longitudes (DMS, Rashi, Nakshatra, Pada).
   - **Mangala / Kuja Dosha & traditional cancellation checks** are strictly separated and attributed to *Brihat Parashara Hora Shastra (BPHS)* `80.47-49` and *Jataka Parijata* `14.34`, using non-fatalistic, non-diagnostic astronomical framing.
@@ -46,6 +57,25 @@ All 5 remote MCP tools (`search_historical_cities`, `calculate_ephemeris_and_sys
 | TypeScript / JS SDK (`@ephemapi/sdk`) | Zero-runtime-dependency ESM/CJS SDK & MCP config helper | [ephemapi/ephemapi-js](https://github.com/ephemapi/ephemapi-js) |
 | PHP SDK (`ephemapi/sdk`) | Strict PHP 8.1+ zero-AGPL SDK for WooCommerce & PHP | [ephemapi/sdk-php](https://github.com/ephemapi/sdk-php) |
 | Open Ephemeris Benchmark | 50 reproducible MIT boundary fixtures (DE440s + IANA DST) | [ephemapi/astrology-ephemeris-benchmark-2027](https://github.com/ephemapi/astrology-ephemeris-benchmark-2027) |
+
+### Official SDK installation
+
+The public package indexes returned version **1.1.0** for all three SDKs on **2027-01-02 UTC**. These SDKs call the REST API; installing one is separate from installing this MCP connector.
+
+```bash
+# Python
+pip install ephemapi
+
+# Node.js / TypeScript
+npm install @ephemapi/sdk
+
+# PHP
+composer require ephemapi/sdk
+```
+
+- Python package: https://pypi.org/project/ephemapi/
+- Node.js package: https://www.npmjs.com/package/@ephemapi/sdk
+- PHP package: https://packagist.org/packages/ephemapi/sdk
 
 ## Local use and verification
 
@@ -66,7 +96,11 @@ Before saying a client works, verify an actual import, OAuth login, tool discove
 
 ## Validation status
 
-Checked on **2026-12-31 UTC**. This is client-package version **1.0.1**; the remote server reports version **1.0.0**.
+This is client-package version **1.1.0**. On **2027-01-02 UTC**, the public remote endpoint returned all five tool schemas through `tools/list`, and the three public SDK package indexes returned version 1.1.0. No calculation or PDF job was created for this metadata check. The observations above describe advertised inputs, not a fresh end-to-end result in every language.
+
+### Historical client verification
+
+The following checks were performed on **2026-12-31 UTC** using client-package **1.0.1**; the remote server reported version **1.0.0** at that time. They have not been rerun for this documentation release.
 
 | Check | Observed result |
 | --- | --- |
@@ -80,11 +114,11 @@ The default Python urllib UA still receives Cloudflare 1010 / HTTP 403 on the se
 
 OAuth discovery advertises authorization-code and refresh-token grants, PKCE S256, dynamic client registration (DCR) and client ID metadata documents (CIMD). **DCR plus PKCE was tested; CIMD and refresh-token paths were not tested.** Tokens and PKCE secrets were held only in memory; the test client and loopback callback listener were closed afterward.
 
-The remote tools are `search_historical_cities`, `calculate_ephemeris_and_systems`, `calculate_dual_synastry`, `render_vector_chart_svg` and `create_white_label_pdf`. In the 2026-12-31 initial check, seven-language PDF generation was not invoked live; subsequent remote service updates aligned all 7 languages (`en, es, pt, de, fr, zh-hant, zh-hans`) across calculation, synastry, SVG, and white-label PDF schemas.
+The current advertised language enums are listed above. Seven-language PDF output and SVG output in Chinese were not generated during the 2027-01-02 metadata check.
 
 Grok Build, Cursor and Claude application installation/authentication have **not** been verified. SDK success does not justify a marketplace's “tested locally and in-app” declaration. Marketplace acceptance and account eligibility remain separate from these checks.
 
-The [Official MCP Registry entry](https://registry.modelcontextprotocol.io/v0/servers/com.ephemapi%2Fephemapi/versions/latest) was updated to **1.0.1** at **09:26:54 UTC on 2026-12-31** and read back as **active / latest**. This updates listing metadata, not the remote server code. GitHub MCP curation, Gemini Gallery discovery and Grok/Cursor marketplace acceptance are separate outcomes and are not claimed here.
+The [Official MCP Registry entry](https://registry.modelcontextprotocol.io/v0/servers/com.ephemapi%2Fephemapi/versions/latest) was updated to **1.1.0** at **19:15:01 UTC on 2027-01-02** and independently read back as **active / latest**. The published metadata matches [server.json](server.json), including the two seven-language calculation enums, the five-language SVG enum and the PDF enum's original capitalization. Its language tables are a static publication snapshot, independent of the remote server code. GitHub MCP curation, Gemini Gallery discovery and Grok/Cursor marketplace acceptance are separate outcomes and are not claimed here.
 
 ## Gemini extension gallery
 

@@ -1,0 +1,121 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.ephemapi/ephemapi",
+  "description": "City lookup, SVG charts, and calculations and PDF reports with seven-language inputs.",
+  "title": "EphemAPI — City Lookup, Calculations, SVG Charts & PDF Reports",
+  "version": "1.1.0",
+  "websiteUrl": "https://ephemapi.com",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.ephemapi.com/mcp"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "authentication_discovery": {
+        "authorization_endpoint": "https://ephemapi.com/oauth/authorize",
+        "authorization_server_metadata_url": "https://ephemapi.com/.well-known/oauth-authorization-server",
+        "client_id_metadata_document_supported": true,
+        "code_challenge_methods_supported": [
+          "S256"
+        ],
+        "grant_types_supported": [
+          "authorization_code",
+          "refresh_token"
+        ],
+        "protected_resource_metadata_url": "https://api.ephemapi.com/.well-known/oauth-protected-resource",
+        "registration_endpoint": "https://ephemapi.com/oauth/register",
+        "response_types_supported": [
+          "code"
+        ],
+        "scopes_supported": [
+          "ephem:read",
+          "ephem:pdf"
+        ],
+        "token_endpoint": "https://ephemapi.com/oauth/token",
+        "token_endpoint_auth_methods_supported": [
+          "none"
+        ]
+      },
+      "client_connector_repository": {
+        "license": "MIT for the client package only",
+        "scope": "Client configuration, documentation and shared usage skill only; remote service source is not included.",
+        "url": "https://github.com/ephemapi/ephemapi-mcp"
+      },
+      "supported_languages_by_tool": {
+        "calculate_ephemeris_and_systems": [
+          "en",
+          "es",
+          "pt",
+          "de",
+          "fr",
+          "zh-hant",
+          "zh-hans"
+        ],
+        "calculate_dual_synastry": [
+          "en",
+          "es",
+          "pt",
+          "de",
+          "fr",
+          "zh-hant",
+          "zh-hans"
+        ],
+        "render_vector_chart_svg": [
+          "en",
+          "es",
+          "pt",
+          "de",
+          "fr"
+        ],
+        "create_white_label_pdf": [
+          "en",
+          "es",
+          "pt",
+          "de",
+          "fr",
+          "zh-Hans",
+          "zh-Hant"
+        ]
+      },
+      "tools": [
+        {
+          "name": "search_historical_cities",
+          "description": "Resolve city, county, and state queries across 34,306 global cities to exact coordinates and historical county-level IANA tzdata identifiers (0 quota cost; requires Bearer API key via MCP tools/call; REST GET /api/v1/cities/search also supports unauthenticated IP-limited lookup)."
+        },
+        {
+          "name": "calculate_ephemeris_and_systems",
+          "description": "Compute sub-arcsecond NASA JPL DE440s planetary longitudes, automatic IANA historical DST (1920-2050), Vedic D1-D60 Vargas, Vimshottari Dashas, Jaimini 7-Karakas, KP 1-249 Sub-Lords, BaZi True Solar Time (315 deg Lichun), 2060 Chiron, In Mundo relocation, and -88 deg 64-Hexagram blueprints across 7 languages (en, es, pt, de, fr, zh-hant, zh-hans)."
+        },
+        {
+          "name": "calculate_dual_synastry",
+          "description": "Compute 36-Guna Ashtakoota, Bhakoot arithmetic, and Eka-Nadi / Pada 1-4 & 2-3 Parihara cancellations citing Muhurta Chintamani Ch. 6 (Vivaha Prakarana, vv. 6.21, 6.24, 6.34-35, 6.37), plus Kuja/Mangal Dosha 5-house (1/4/7/8/12) vs 6-house (2/4/7/8/12) school comparison citing BPHS 80.47-49 & Jataka Parijata 14.34, exact sidereal Moon DMS/Rashi/Nakshatra/Pada for both charts, D9/Darakaraka locks, and Davison midpoint across 7 languages."
+        },
+        {
+          "name": "render_vector_chart_svg",
+          "description": "Render crisp North Indian, South Indian, or Sidereal Wheel vector SVG markup ready for web/chat embedding."
+        },
+        {
+          "name": "create_white_label_pdf",
+          "description": "Queue a magazine-grade unbranded Typst White-Label PDF report (with North Indian D1, South Indian D9, Western Tropical wheel & True-Solar BaZi) in 7 languages (en, es, pt, de, fr, zh-Hans, zh-Hant; custom static logo supported on Growth & Agency tiers), or poll an existing job_id at 0 credit cost."
+        }
+      ],
+      "canonical_language_codes": [
+        "en",
+        "es",
+        "pt",
+        "de",
+        "fr",
+        "zh-hant",
+        "zh-hans"
+      ],
+      "language_enum_notes": "Enumerations reflect the live tools/list response observed on 2027-01-02 UTC. SVG advertises five languages. PDF uses zh-Hans and zh-Hant; calculation tools use lowercase zh-hant and zh-hans. No calculation or PDF output was tested in this metadata check.",
+      "schema_snapshot": {
+        "url": "https://github.com/ephemapi/ephemapi-mcp/blob/v1.1.0/schemas/remote-tools-list.json",
+        "observed_at": "2027-01-02T19:04:02.567175+00:00",
+        "sha256": "2b6e59702ea989679c4263ddf107469e30d5daaf2be87d7701485a4c0dd8a5a3"
+      }
+    }
+  }
+}

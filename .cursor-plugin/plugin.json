@@ -1,6 +1,6 @@
 {
   "name": "ephemapi-mcp",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "EphemAPI remote tools for ephemeris calculations, Vedic and BaZi charts, relationship comparisons, SVG charts and requested PDF reports.",
   "author": {
     "name": "EphemAPI",
